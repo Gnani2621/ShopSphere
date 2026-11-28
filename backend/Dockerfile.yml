@@ -1,25 +1,22 @@
-FROM node:27-latest as backend-image
+FROM node:24-alpine as backend-image
 
 
 WORKDIR /app
 
 
-COPY ..
+COPY package*.json ./
+
+
+RUN ["npm install"]
 
 
 FROM backend-image
 
 
-WORKDIR /app
+COPY . .
 
 
-COPY /app .
+EXPOSE 5000
 
 
-EXPOSE 8080
-
-
-ENTRYPOINT["npm run"]
-
-
-CMD["seed", "dev"]
+CMD ["npm","run"," dev"]
