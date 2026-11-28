@@ -1,3 +1,25 @@
 FROM node:27-latest as backend-image
+
+
 WORKDIR /app
+
+
 COPY ..
+
+
+FROM backend-image
+
+
+WORKDIR /app
+
+
+COPY /app .
+
+
+EXPOSE 8080
+
+
+ENTRYPOINT["npm run"]
+
+
+CMD["seed", "dev"]
