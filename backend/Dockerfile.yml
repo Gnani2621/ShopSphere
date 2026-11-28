@@ -1,0 +1,3 @@
+FROM node:27-latest as backend-image
+WORKDIR /app
+COPY ..
