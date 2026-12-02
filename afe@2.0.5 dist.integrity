@@ -1,0 +1,151 @@
+[1mdiff --git a/backend/package-lock.json b/backend/package-lock.json[m
+[1mindex 70ac7fc..f568450 100644[m
+[1m--- a/backend/package-lock.json[m
+[1m+++ b/backend/package-lock.json[m
+[36m@@ -13,7 +13,6 @@[m
+         "dotenv": "^16.4.5",[m
+         "express": "^4.21.1",[m
+         "jsonwebtoken": "^9.0.2",[m
+[31m-        "mongodb": "^7.9.1",[m
+         "mongoose": "^8.8.1"[m
+       },[m
+       "devDependencies": {[m
+[36m@@ -35,15 +34,6 @@[m
+       "integrity": "sha512-CiJJvcRtIgzadHCYXw7dqEnMNRjhGZlYK05Mj9OyktqV8uVT8fD2BFOB7S1uwBE3Kj2Z+4UyPmFw/Ixgw/LAlA==",[m
+       "license": "MIT"[m
+     },[m
+[31m-    "node_modules/@types/whatwg-url": {[m
+[31m-      "version": "13.0.0",[m
+[31m-      "resolved": "https://registry.npmjs.org/@types/whatwg-url/-/whatwg-url-13.0.0.tgz",[m
+[31m-      "integrity": "sha512-N8WXpbE6Wgri7KUSvrmQcqrMllKZ9uxkYWMt+mCSGwNc0Hsw9VQTW7ApqI4XNrx6/SaM2QQJCzMPDEXE058s+Q==",[m
+[31m-      "license": "MIT",[m
+[31m-      "dependencies": {[m
+[31m-        "@types/webidl-conversions": "*"[m
+[31m-      }[m
+[31m-    },[m
+     "node_modules/accepts": {[m
+       "version": "1.3.8",[m
+       "resolved": "https://registry.npmjs.org/accepts/-/accepts-1.3.8.tgz",[m
+[36m@@ -920,74 +910,6 @@[m
+         "url": "https://github.com/sponsors/isaacs"[m
+       }[m
+     },[m
+[31m-    "node_modules/mongodb": {[m
+[31m-      "version": "7.9.1",[m
+[31m-      "resolved": "https://registry.npmjs.org/mongodb/-/mongodb-7.9.1.tgz",[m
+[31m-      "integrity": "sha512-OWtk/bcf8tx4Qe6lB8OsMksOwGGhC2FH+zl5UNwE+L7uz2VQDhCcnJThAvInEaBrEDaSsUWlMRbuFR4/TjF44w==",[m
+[31m-      "license": "Apache-2.0",[m
+[31m-      "dependencies": {[m
+[31m-        "@mongodb-js/saslprep": "^1.5.0",[m
+[31m-        "bson": "^7.3.2",[m
+[31m-        "mongodb-connection-string-url": "^7.0.2"[m
+[31m-      },[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20.19.0"[m
+[31m-      },[m
+[31m-      "peerDependencies": {[m
+[31m-        "@aws-sdk/credential-providers": "^3.806.0",[m
+[31m-        "@mongodb-js/zstd": "^7.0.0",[m
+[31m-        "gcp-metadata": "^7.0.1",[m
+[31m-        "kerberos": "^7.0.0",[m
+[31m-        "mongodb-client-encryption": "^7.2.0",[m
+[31m-        "snappy": "^7.3.2",[m
+[31m-        "socks": "^2.8.6"[m
+[31m-      },[m
+[31m-      "peerDependenciesMeta": {[m
+[31m-        "@aws-sdk/credential-providers": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "@mongodb-js/zstd": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "gcp-metadata": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "kerberos": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "mongodb-client-encryption": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "snappy": {[m
+[31m-          "optional": true[m
+[31m-        },[m
+[31m-        "socks": {[m
+[31m-          "optional": true[m
+[31m-        }[m
+[31m-      }[m
+[31m-    },[m
+[31m-    "node_modules/mongodb-connection-string-url": {[m
+[31m-      "version": "7.0.3",[m
+[31m-      "resolved": "https://registry.npmjs.org/mongodb-connection-string-url/-/mongodb-connection-string-url-7.0.3.tgz",[m
+[31m-      "integrity": "sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==",[m
+[31m-      "license": "Apache-2.0",[m
+[31m-      "dependencies": {[m
+[31m-        "@types/whatwg-url": "^13.0.0",[m
+[31m-        "whatwg-url": "^15.0.1"[m
+[31m-      },[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20.19.0"[m
+[31m-      }[m
+[31m-    },[m
+[31m-    "node_modules/mongodb/node_modules/bson": {[m
+[31m-      "version": "7.3.4",[m
+[31m-      "resolved": "https://registry.npmjs.org/bson/-/bson-7.3.4.tgz",[m
+[31m-      "integrity": "sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==",[m
+[31m-      "license": "Apache-2.0",[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20.19.0"[m
+[31m-      }[m
+[31m-    },[m
+     "node_modules/mongoose": {[m
+       "version": "8.24.11",[m
+       "resolved": "https://registry.npmjs.org/mongoose/-/mongoose-8.24.11.tgz",[m
+[36m@@ -1632,18 +1554,6 @@[m
+         "nodetouch": "bin/nodetouch.js"[m
+       }[m
+     },[m
+[31m-    "node_modules/tr46": {[m
+[31m-      "version": "6.0.0",[m
+[31m-      "resolved": "https://registry.npmjs.org/tr46/-/tr46-6.0.0.tgz",[m
+[31m-      "integrity": "sha512-bLVMLPtstlZ4iMQHpFHTR7GAGj2jxi8Dg0s2h2MafAE4uSWF98FC/3MomU51iQAMf8/qDUbKWf5GxuvvVcXEhw==",[m
+[31m-      "license": "MIT",[m
+[31m-      "dependencies": {[m
+[31m-        "punycode": "^2.3.1"[m
+[31m-      },[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20"[m
+[31m-      }[m
+[31m-    },[m
+     "node_modules/type-is": {[m
+       "version": "1.6.18",[m
+       "resolved": "https://registry.npmjs.org/type-is/-/type-is-1.6.18.tgz",[m
+[36m@@ -1690,28 +1600,6 @@[m
+       "engines": {[m
+         "node": ">= 0.8"[m
+       }[m
+[31m-    },[m
+[31m-    "node_modules/webidl-conversions": {[m
+[31m-      "version": "8.0.1",[m
+[31m-      "resolved": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",[m
+[31m-      "integrity": "sha512-BMhLD/Sw+GbJC21C/UgyaZX41nPt8bUTg+jWyDeg7e7YN4xOM05YPSIXceACnXVtqyEw/LMClUQMtMZ+PGGpqQ==",[m
+[31m-      "license": "BSD-2-Clause",[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20"[m
+[31m-      }[m
+[31m-    },[m
+[31m-    "node_modules/whatwg-url": {[m
+[31m-      "version": "15.1.0",[m
+[31m-      "resolved": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-15.1.0.tgz",[m
+[31m-      "integrity": "sha512-2ytDk0kiEj/yu90JOAp44PVPUkO9+jVhyf+SybKlRHSDlvOOZhdPIrr7xTH64l4WixO2cP+wQIcgujkGBPPz6g==",[m
+[31m-      "license": "MIT",[m
+[31m-      "dependencies": {[m
+[31m-        "tr46": "^6.0.0",[m
+[31m-        "webidl-conversions": "^8.0.0"[m
+[31m-      },[m
+[31m-      "engines": {[m
+[31m-        "node": ">=20"[m
+[31m-      }[m
+     }[m
+   }[m
+ }[m
