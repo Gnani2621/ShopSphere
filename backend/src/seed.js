@@ -1,9 +1,6 @@
-import dotenv from 'dotenv';
-import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 import Product from './models/Product.js';
 import User from './models/User.js';
-dotenv.config();
 
 const products = [
   // Electronics (10)
@@ -50,13 +47,25 @@ const products = [
   {name:'Serving Tray',description:'Multipurpose tray for serving drinks or styling a coffee table.',category:'Home',price:899,image:'https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=80',stock:14},
 ];
 
-try {
-  if (!process.env.MONGO_URI) throw new Error('MONGO_URI is missing from backend/.env');
-  await mongoose.connect(process.env.MONGO_URI);
-  await Product.deleteMany({});
-  await Product.insertMany(products);
-  let admin = await User.findOne({email:'admin@shopsphere.local'});
-  if (!admin) await User.create({name:'ShopSphere Admin',email:'admin@shopsphere.local',password:await bcrypt.hash('Admin123!',10),role:'admin'});
-  console.log(`Seeded ${products.length} products and admin user. Login: admin@shopsphere.local / Admin123!`);
-} catch (e) { console.error(e); process.exitCode=1; }
-finally { await mongoose.disconnect(); }
+// Initialize demo data only when the product collection is empty.
+// This function is safe to run on every backend startup: it never deletes products.
+export async function initializeData() {
+  const productCount = await Product.countDocuments();
+  if (productCount === 0) {
+    await Product.insertMany(products);
+    console.log(`Initialized ${products.length} ShopSphere products.`);
+  } else {
+    console.log(`Product initialization skipped: ${productCount} products already exist.`);
+  }
+
+  const admin = await User.findOne({ email: 'admin@shopsphere.local' });
+  if (!admin) {
+    await User.create({
+      name: 'ShopSphere Admin',
+      email: 'admin@shopsphere.local',
+      password: await bcrypt.hash('Admin123!', 10),
+      role: 'admin',
+    });
+    console.log('Created demo admin user: admin@shopsphere.local');
+  }
+}
