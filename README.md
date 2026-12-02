@@ -73,3 +73,48 @@ Open http://localhost:5173.
 
 ## Important limitations
 This is a learning/demo starter, not a production commerce system. It does not implement payment processing, email, inventory transaction locking, password reset, refresh tokens, rate limiting, comprehensive validation, audit logging, or production-grade security. The demo admin credential is seeded and must be changed. Do not deploy publicly without hardening and security review.
+
+
+## Kubernetes deployment notes
+
+The frontend image now builds the Vite app once and serves the static build with
+Nginx on port 80. Nginx forwards `/api/*` to the in-cluster
+`backend-service:5000` Service, so the browser uses same-origin `/api` requests.
+React Router paths are served through the SPA fallback.
+
+Build and push the frontend image using the tag in
+`k8s/frontend-deployment.yaml` (`frontend-32`), then apply the frontend
+Deployment and Service:
+
+```bash
+docker build -t gnani2621/shopsphere:frontend-32 ./frontend
+docker push gnani2621/shopsphere:frontend-32
+kubectl apply -f k8s/frontend-deployment.yaml
+kubectl apply -f k8s/frontend-service.yaml
+kubectl rollout status deployment/frontend-deployment
+kubectl get svc frontend-service
+```
+
+The Service will expose HTTP on port 80. Use the LoadBalancer hostname without
+`:5173`.
+
+Create the backend Secret in the cluster separately; do not commit a populated
+Secret YAML file or `.env` file:
+
+```bash
+kubectl create secret generic backend-secret \
+  --from-literal=MONGO_URI='YOUR_MONGODB_ATLAS_URI' \
+  --from-literal=JWT_SECRET='REPLACE_WITH_A_LONG_RANDOM_SECRET' \
+  --from-literal=CLIENT_URL='*' \
+  --from-literal=PORT='5000' \
+  --dry-run=client -o yaml | kubectl apply -f -
+```
+
+For a locked-down deployment, replace `CLIENT_URL='*'` with the exact public
+frontend origin. The backend currently enables permissive CORS when no
+`CLIENT_URL` is configured; review this before production use.
+
+**Credential safety:** the uploaded archive contained a populated Kubernetes
+Secret manifest. It has been excluded from this cleaned project. Rotate the
+MongoDB Atlas database user's password and replace the JWT secret, then update
+the Kubernetes Secret using the new values. Treat the old values as exposed.
