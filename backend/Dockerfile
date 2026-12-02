@@ -1,22 +1,15 @@
-FROM node:24-alpine as backend-image
-
+FROM node:24-alpine AS backend-image
 
 WORKDIR /app
 
-
 COPY package*.json ./
 
-
-RUN npm install
-
+RUN npm cache clean --force && npm ci --prefer-online
 
 FROM backend-image
 
-
 COPY . .
-
 
 EXPOSE 5000
 
-
-CMD ["npm","run","dev"]
+CMD ["npm", "run", "dev"]
