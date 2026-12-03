@@ -42,50 +42,21 @@ The application interface includes product browsing, category navigation, produc
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    U[User Browser] -->|HTTP| LB[AWS LoadBalancer]
-    LB --> FS[Kubernetes Frontend Service]
-    FS --> FP1[Frontend Pod 1]
-    FS --> FP2[Frontend Pod 2]
+![ShopSphere AWS EKS application architecture](docs/images/architecture.png)
 
-    FP1 --> NG[Nginx]
-    FP2 --> NG
-    NG -->|Serves React production build| UI[ShopSphere UI]
-    NG -->|/api/* reverse proxy| BS[Kubernetes Backend Service]
-
-    BS --> BP1[Backend Pod 1]
-    BS --> BP2[Backend Pod 2]
-    BP1 --> API[Node.js / Express API]
-    BP2 --> API
-    API --> DB[(MongoDB Atlas)]
-```
+*Application traffic flows from the browser through the AWS LoadBalancer and Kubernetes frontend Service. Nginx serves the React application and forwards `/api/` requests to the backend Service, which connects to MongoDB Atlas.*
 
 ### CI Pipeline
 
-```mermaid
-flowchart LR
-    A[GitHub source] --> B[Jenkins]
-    B --> C[Workspace cleanup]
-    C --> D[Checkout]
-    D --> E[Code analysis]
-    E --> F[Quality Gate]
-    F --> G[Docker image build]
-    G --> H[Trivy scan]
-    H --> I[Push images to Docker Hub]
-```
+![ShopSphere Jenkins CI pipeline](docs/images/cicd-pipeline.png)
+
+*The CI workflow checks out source code, performs SonarQube analysis and Quality Gate validation, builds frontend and backend container images, scans them with Trivy, and publishes versioned images to Docker Hub.*
 
 ### CD Pipeline
 
-```mermaid
-flowchart LR
-    A[Published Docker images] --> B[Jenkins CD job]
-    B --> C[Code stage]
-    C --> D[Deploy stage]
-    D --> E[AWS EKS]
-    E --> F[Kubernetes Deployments]
-    F --> G[ShopSphere application]
-```
+![ShopSphere Jenkins CD pipeline](docs/images/CD.png)
+
+*The separate ShopSphere-CD Jenkins job runs its Code and Deploy stages to apply the application deployment configuration to AWS EKS.*
 
 The CI and CD workflows are represented separately because they are configured as separate Jenkins jobs in this project.
 
@@ -270,7 +241,7 @@ Install the following tools before running the application locally:
 - Node.js and npm
 - Git
 - MongoDB Atlas account and database
-- Docker - Image Build and creation 
+- Docker (optional for local container testing)
 
 ### Clone the Repository
 
