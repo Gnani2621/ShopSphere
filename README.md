@@ -270,7 +270,7 @@ Install the following tools before running the application locally:
 - Node.js and npm
 - Git
 - MongoDB Atlas account and database
-- Docker (optional for local container testing)
+- Docker - Image Build and creation 
 
 ### Clone the Repository
 
