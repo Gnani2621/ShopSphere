@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
       - name: backend-cont
-        image: gnani2621/shopsphere:backend-33
+        image: gnani2621/shopsphere:backend-38
         ports:
         - containerPort: 5000
         envFrom:

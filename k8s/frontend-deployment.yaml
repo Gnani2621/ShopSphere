@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: frontend-cont
-        image: gnani2621/shopsphere:frontend-33
+        image: gnani2621/shopsphere:frontend-38
         imagePullPolicy: Always
         ports:
         - name: http
