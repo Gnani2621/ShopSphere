@@ -42,19 +42,17 @@ The application interface includes product browsing, category navigation, produc
 
 ## Architecture
 
-![ShopSphere AWS EKS application architecture](docs/images/architecture.png)
+### System Architecture
 
-*Application traffic flows from the browser through the AWS LoadBalancer and Kubernetes frontend Service. Nginx serves the React application and forwards `/api/` requests to the backend Service, which connects to MongoDB Atlas.*
+![ShopSphere AWS EKS system architecture](docs/images/architecture.png)
 
-### CI Pipeline
+### Continuous Integration (CI) Pipeline
 
-![ShopSphere Jenkins CI pipeline](docs/images/cicd-pipeline.png)
+![ShopSphere Jenkins CI pipeline](docs/images/ci-pipeline.png)
 
-*The CI workflow checks out source code, performs SonarQube analysis and Quality Gate validation, builds frontend and backend container images, scans them with Trivy, and publishes versioned images to Docker Hub.*
+### Continuous Deployment (CD) Pipeline
 
-### CD Pipeline
-
-![ShopSphere Jenkins CD pipeline](docs/images/CD.png)
+![ShopSphere Jenkins CD pipeline](docs/images/cd-pipeline.png)
 
 *The separate ShopSphere-CD Jenkins job runs its Code and Deploy stages to apply the application deployment configuration to AWS EKS.*
 
