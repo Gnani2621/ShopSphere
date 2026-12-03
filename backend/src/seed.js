@@ -4,7 +4,7 @@ import User from './models/User.js';
 
 const products = [
   // Electronics (10)
-  {name:'Aero Wireless Headphones',description:'Comfortable over-ear headphones with rich sound and long battery life.',category:'Electronics',price:3999,image:'https://images.unsplash.com/photo-1505740420928-5e560c06d30b?auto=format&fit=crop&w=900&q=80',stock:30,featured:true},
+  {name:'Aero Wireless Headphones',description:'Comfortable over-ear headphones with rich sound and long battery life.',category:'Electronics',price:3999,image:'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=900&q=80',stock:30,featured:true},
   {name:'Urban Smart Watch',description:'Track workouts, notifications and everyday activity with a clean design.',category:'Electronics',price:5499,image:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80',stock:24,featured:true},
   {name:'Mechanical Keyboard',description:'A tactile compact keyboard designed for productive desk setups.',category:'Electronics',price:4599,image:'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80',stock:15},
   {name:'Portable Bluetooth Speaker',description:'Compact wireless speaker for music at home or on the go.',category:'Electronics',price:2199,image:'https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80',stock:16},
