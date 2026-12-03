@@ -5,14 +5,16 @@ metadata:
   namespace: default
 
 rules:
-- apiGroups: [ "", "apps" ]
+# Core Kubernetes resources
+- apiGroups: [ "" ]
   resources:
   - pods
   - services
   - events
   - endpoints
-  - deployments
-  - replicasets
+  - configmaps
+  - secrets
+  - serviceaccounts
   verbs:
   - get
   - list
@@ -20,7 +22,24 @@ rules:
   - create
   - update
   - patch
+  - delete
 
+# Application workloads
+- apiGroups: [ "apps" ]
+  resources:
+  - deployments
+  - replicasets
+  - daemonsets
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+
+# Autoscaling
 - apiGroups: [ "autoscaling" ]
   resources:
   - horizontalpodautoscalers
@@ -31,3 +50,18 @@ rules:
   - create
   - update
   - patch
+  - delete
+
+# RBAC resources
+- apiGroups: [ "rbac.authorization.k8s.io" ]
+  resources:
+  - roles
+  - rolebindings
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
